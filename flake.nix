@@ -17,6 +17,17 @@
             virtualisation.diskSize = "auto";
             system.stateVersion = nixpkgs.lib.trivial.release;
 
+            system.autoUpgrade.enable = true;
+            system.autoUpgrade.dates = "daily";
+            system.autoUpgrade.allowReboot = true;
+            system.autoUpgrade.rebootWindow = {
+              lower = "01:00";
+              upper = "03:00";
+            };
+            system.autoUpgrade.randomizedDelaySec = "10min";
+            system.autoUpgrade.operation = "boot";
+            system.autoUpgrade.flake = "github:tvScientific/nixos-tailscale-subnet-router#default";
+
             services.tailscale.enable = true;
             services.tailscale.openFirewall = true;
             services.tailscale.useRoutingFeatures = "server";
